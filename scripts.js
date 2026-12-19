@@ -35,3 +35,40 @@ function allowedNames() {
     ans: ans,
   };
 }
+
+function calculate() {
+  let text = expr.value.toLowerCase().replace(/π/g, "pi").trim();
+  if (text === "") return;
+
+  while (text.split("(").length > text.split(")").length) text += ")";
+
+  try {
+    const words = text.match(/[a-z]+/g) || [];
+    if (/[^0-9a-z+\-*\/^().!\s]/.test(text))
+      throw Error("Invalid characters in expression");
+
+    for (const word of words) {
+      if (!Object.hasOwn(names, word)) throw Error("Unknown word: " + word);
+    }
+
+    const js = text
+      .replace(/(\d+)!/g, "fact($1)")
+      .replace(/(^|[(*\/+-])-(?=[\d.a-z(])/g, "$1(-1)*")
+      .replace(/\^/g, "**")
+      .replace(/(\d|\)|\b(?:pi|e|ans)\b)\s*(?=[a-z(])/g, "$1*");
+
+    const value = new Function(...Object.keys(names), "return" + js)(
+      ...Object.values(names),
+    );
+
+    if (typeof value !== "number" || !isFinite(value))
+      throw Error("Math Error");
+    ans = Math.abs(value) < 1e-14 ? 0 : +value.toPrecision(12);
+    showResult(ans);
+  } catch (err) {
+    showResult(
+      err.name === "Error" ? err.message : "Check the expression",
+      true,
+    );
+  }
+}
