@@ -5,10 +5,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <main class="calc">
 
+        <div class="screen">
+            <input class="expr" placeholder="2sin(pi/6) + 5!" autocomplete="off" inputmode="none">
+            <div class="result">0</div>
+        </div>
+        <div class="keys">
+            <button class="mode" value="MODE">Rad</button>
+            <button value="sin(">sin</button>
+            <button value="cos(">cos</button>
+            <button value="tan(">tan</button>
+            <button class="clear" value="AC">AC</button>
+            <button class="clear" value="DEL">DEL</button>
+
+            <button value="^2">x²</button>
+            <button value="asin">sin⁻¹</button>
+            <button value="acos">cos⁻¹</button>
+            <button value="atan">tan⁻¹</button>
+            <button value="(">(</button>
+            <button value=")">)</button>
+
+            <button value="sqrt(">√</button>
+            <button value="ln">ln</button>
+            <button value="log">log</button>
+            <button value="exp">eˣ</button>
+            <button value="^">xʸ</button>
+            <button value="!">!</button>
+
+            <button class="num" value="7">7</button>
+            <button class="num" value="8">8</button>
+            <button class="num" value="9">9</button>
+            <button value="/">÷</button>
+            <button value="pi">π</button>
+            <button value="e">e</button>
+
+        </div>
+    </main>
 </body>
 
 </html>
