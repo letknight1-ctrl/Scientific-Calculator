@@ -13,3 +13,25 @@ function factorial(n) {
   for (let i = 2; i <= n; i++) total *= i;
   return total;
 }
+
+function allowedNames() {
+  return {
+    sin: (x) => Math.sin(x * toRadians()),
+    cos: (x) => Math.cos(x * toRadians()),
+    tan: (x) => Math.tan(x * toRadians()),
+    asin: (x) => Math.asin(x) / toRadians(),
+    acos: (x) => Math.acos(x) / toRadians(),
+    atan: (x) => Math.atan(x) / toRadians(),
+    sinh: Math.sinh,
+    cosh: Math.cosh,
+    ln: Math.log,
+    log: Math.log10,
+    sqrt: Math.sqrt,
+    exp: Math.exp,
+    abs: Math.abs,
+    fact: factorial,
+    pi: Math.PI,
+    e: Math.E,
+    ans: ans,
+  };
+}
