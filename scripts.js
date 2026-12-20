@@ -1,6 +1,6 @@
 const expr = document.querySelector(".expr");
 const result = document.querySelector(".result");
-const keys = document.querySelectorAll(".keys");
+const keys = document.querySelector(".keys");
 
 let degree = false;
 let ans = 0;
@@ -43,6 +43,7 @@ function calculate() {
   while (text.split("(").length > text.split(")").length) text += ")";
 
   try {
+    const names = allowedNames();
     const words = text.match(/[a-z]+/g) || [];
     if (/[^0-9a-z+\-*\/^().!\s]/.test(text))
       throw Error("Invalid characters in expression");
@@ -57,7 +58,7 @@ function calculate() {
       .replace(/\^/g, "**")
       .replace(/(\d|\)|\b(?:pi|e|ans)\b)\s*(?=[a-z(])/g, "$1*");
 
-    const value = new Function(...Object.keys(names), "return" + js)(
+    const value = new Function(...Object.keys(names), "return " + js)(
       ...Object.values(names),
     );
 
@@ -95,7 +96,7 @@ keys.addEventListener("click", (e) => {
     else expr.setRangeText("", start, end, "end");
   } else if (key === "MODE") {
     degree = !degree;
-    e.target.textContent = degree ? "DEG" : "RAD";
+    e.target.textContent = degree ? "Deg" : "Rad";
   } else if (key === "=") {
     calculate();
   } else {
