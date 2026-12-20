@@ -72,3 +72,40 @@ function calculate() {
     );
   }
 }
+
+function showResult(text, isError = false) {
+  result.textContent = text;
+  result.classList.toggle("error", isError);
+}
+
+keys.addEventListener("mousedown", (e) => e.preventDefault());
+
+keys.addEventListener("click", (e) => {
+  const key = e.target.value;
+  if (!key) return;
+
+  if (key === "AC") {
+    expr.value = "";
+    showResult(0);
+  } else if (key === "DEL") {
+    const start = expr.selectionStart,
+      end = expr.selectionEnd;
+    if (start === end && start > 0)
+      expr.setRangeText("", start - 1, start, "end");
+    else expr.setRangeText("", start, end, "end");
+  } else if (key === "MODE") {
+    degree = !degree;
+    e.target.textContent = degree ? "DEG" : "RAD";
+  } else if (key === "=") {
+    calculate();
+  } else {
+    expr.setRangeText(key, expr.selectionStart, expr.selectionEnd, "end");
+  }
+  expr.focus();
+});
+
+expr.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    calculate();
+  }
+});
