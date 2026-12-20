@@ -7,10 +7,15 @@ body {
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
-    /* makes the body a flexible box... */
     padding: 16px;
     font-family: system-ui, sans-serif;
     background: #e9edf0;
+    background-color: #111111;
+    background-image: url("bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 .calc {
